@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Ticket {
+  id                 Int      @id @default(autoincrement())
+  ticketId           String   @unique
+  customerName       String
+  phoneNumber        String
+  orderNumber        String
+  windowType         String
+  issueCategory      String
+  urgency            String
+  description        String
+  status             String   @default("Open")
+  assignedTechnician String   @default("Unassigned")
+  technicianNote     String   @default("")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
